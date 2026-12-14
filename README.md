@@ -53,9 +53,10 @@ npm run build:firefox  # Firefox → .output/firefox-mv3
 **Chrome / Chromium:** open `chrome://extensions`, enable *Developer mode*, choose *Load unpacked*
 and select `.output/chrome-mv3`.
 
-**Firefox:** open `about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick
-`.output/firefox-mv3/manifest.json`. Packaged builds are unsigned; for permanent installation they
-must be signed by Mozilla (AMO) or your Firefox must allow unsigned extensions.
+**Firefox:** download the signed `tusalias.xpi` from [Releases](https://github.com/xoconoch/tusalias/releases)
+and install it from `about:addons` (or open the file in Firefox). For development, open
+`about:debugging#/runtime/this-firefox`, choose *Load Temporary Add-on* and pick
+`.output/firefox-mv3/manifest.json`.
 
 ### First run
 

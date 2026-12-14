@@ -77,12 +77,36 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+      - name: Sign Firefox bundle (unlisted)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")
+          npm run sign:firefox
+          SIGNED_XPI=$(find web-ext-artifacts -maxdepth 1 -type f -name '*.xpi' -print -quit)
+          test -n "$SIGNED_XPI"
+          cp "$SIGNED_XPI" "tusalias-${VERSION}-firefox.xpi"
+          cp "$SIGNED_XPI" tusalias.xpi
+
+      - name: Upload signed Firefox bundle
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-signed-bundle
+          path: |
+            tusalias-*-firefox.xpi
+            tusalias.xpi
+          if-no-files-found: error
+
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('package.json', 'utf8')).version")
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
           fi
-          gh release upload "$GITHUB_REF_NAME" .output/*.zip --clobber
+          gh release upload "$GITHUB_REF_NAME" .output/*.zip "tusalias-${VERSION}-firefox.xpi" tusalias.xpi --clobber

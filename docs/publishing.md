@@ -39,8 +39,36 @@ uploads it automatically.
    git push origin v0.1.0
    ```
 
-3. The workflow runs the checks, builds both bundles, and creates/updates the GitHub release with
-   all `.output/*.zip` files attached.
+3. The workflow runs the checks, builds both bundles, signs the Firefox build for unlisted
+   self-distribution through AMO, and creates/updates the GitHub release with all `.output/*.zip`
+   files plus the signed `tusalias-<version>-firefox.xpi` and stable `tusalias.xpi` attached.
+
+### Signing credentials
+
+Add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `AMO_JWT_ISSUER` | JWT issuer from https://addons.mozilla.org/developers/addon/api/key/ |
+| `AMO_JWT_SECRET` | JWT secret from the same page |
+
+The workflow exposes them to the signing script as `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`.
+Signing uses the `unlisted` channel and uploads `tusalias-<version>-sources.zip` for AMO review.
+If the add-on ID does not exist on AMO yet, the first tagged release creates the unlisted add-on
+automatically before signing.
+
+To sign locally after building and packaging:
+
+```bash
+export WEB_EXT_API_KEY='user:...'
+export WEB_EXT_API_SECRET='...'
+npm run build:firefox
+npm run zip:firefox
+npm run sign:firefox
+```
+
+The signed XPI is written to `web-ext-artifacts/`. A version number is consumed by AMO once
+uploaded, so bump `package.json` before signing a changed build.
 
 ## Store uploads
 
