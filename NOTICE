@@ -1,0 +1,20 @@
+tusalias — unofficial Tuta Mail alias manager
+Copyright (C) 2026 the tusalias contributors
+
+Licensed under the GNU General Public License, version 3 only. See LICENSE.
+
+This project includes protocol constants, type-model field definitions and
+service semantics derived from the official open-source Tuta client:
+
+  tutao/tutanota
+  Copyright (C) Tutao GmbH
+  Licensed under GPL-3.0
+
+It also references the alias/API port in:
+
+  tdwgm/tuta-alias
+  Licensed under GPL-3.0
+
+tusalias is an independent third-party project. It is not affiliated with,
+endorsed by or supported by Tutao GmbH. Tuta is a registered trademark of
+Tutao GmbH.
