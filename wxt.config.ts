@@ -17,7 +17,6 @@ export default defineConfig({
     short_name: "tusalias",
     description:
       "Unofficial alias manager for Tuta Mail: create, disable, copy and annotate aliases without digging through settings.",
-    version: "0.1.0",
     icons: ICONS,
     permissions: ["storage", "contextMenus"],
     host_permissions: ["https://app.tuta.com/*"],

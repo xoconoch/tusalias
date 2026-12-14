@@ -98,6 +98,9 @@ npm run icons          # re-render the shared logo and icons (needs Playwright C
 npm run check          # compile + unit tests + Chrome build
 ```
 
+GitHub Actions builds Chrome and Firefox bundles on every push, pull request and `v*` tag. See
+[docs/publishing.md](docs/publishing.md) for artifact names, releases and store uploads.
+
 The e2e suite loads `.output/chrome-mv3`, mocks Tuta's API with Playwright routes, and exercises
 login (including Argon2id in the browser), alias creation, notes, `+` addresses and logout. It needs
 a Chromium that supports extensions:
