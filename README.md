@@ -1,5 +1,7 @@
 # tusalias
 
+[![Build bundles](https://github.com/xoconoch/tusalias/actions/workflows/build.yml/badge.svg)](https://github.com/xoconoch/tusalias/actions/workflows/build.yml)
+
 An unofficial browser extension for managing **Tuta Mail aliases** without walking through
 *Settings → Email → Email addresses → +* every time.
 
@@ -38,6 +40,9 @@ Screenshots use a demo account with `example.com` addresses.
 ## Install
 
 ### From a build
+
+Prebuilt Chrome and Firefox bundles are attached to
+[Releases](https://github.com/xoconoch/tusalias/releases).
 
 ```bash
 npm install
