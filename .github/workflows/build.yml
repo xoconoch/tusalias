@@ -54,6 +54,7 @@ jobs:
         with:
           name: chrome-bundle
           path: .output/*-chrome.zip
+          include-hidden-files: true
           if-no-files-found: error
 
       - name: Upload Firefox bundle
@@ -63,6 +64,7 @@ jobs:
           path: |
             .output/*-firefox.zip
             .output/*-sources.zip
+          include-hidden-files: true
           if-no-files-found: error
 
       - name: Upload unpacked builds
@@ -72,6 +74,7 @@ jobs:
           path: |
             .output/chrome-mv3
             .output/firefox-mv3
+          include-hidden-files: true
           if-no-files-found: error
 
       - name: Publish GitHub release
