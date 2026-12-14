@@ -21,7 +21,7 @@ sent once to Tuta and forgotten.
 
 Tuta has no scoped API keys or app passwords. The only way to call the alias API is a normal login,
 which yields an account-wide access token. Tuta's own web client calls this "stay logged in"; this
-extension does the same with a separate, identifiable session (`tusalias/0.1.0 web`), so it can be
+extension does the same with a separate, identifiable session (`tusalias/0.1.1 web`), so it can be
 revoked independently.
 
 Consequences:

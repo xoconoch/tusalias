@@ -65,7 +65,7 @@ and install it from `about:addons` (or open the file in Firefox). For developmen
 3. The extension keeps a revocable Tuta session token. Your password and TOTP secret are never
    stored.
 
-Sessions show up in Tuta's active sessions as `tusalias/0.1.0 web`. Use **Sign out** in the
+Sessions show up in Tuta's active sessions as `tusalias/0.1.1 web`. Use **Sign out** in the
 extension settings to revoke the session server-side and delete the local copy.
 
 ## How it works

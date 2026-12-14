@@ -40,7 +40,7 @@ export const ARGON2_KEY_LENGTH = 32;
  * Identifies this client in Tuta's session list. Keep the trailing word so a
  * user can tell an extension session from the web app or tuta-alias.
  */
-export const CLIENT_IDENTIFIER = "tusalias/0.1.0 web";
+export const CLIENT_IDENTIFIER = "tusalias/0.1.1 web";
 
 /** Addresses Tuta can host itself. Only offered on plans that allow them. */
 export const TUTA_MAIL_DOMAINS = [

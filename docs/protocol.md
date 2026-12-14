@@ -46,7 +46,7 @@ MailAddressAliasServiceData { mailAddress, group }
    - `kdfVersion = 0`: legacy bcrypt, unsupported (log in once via the web client to migrate).
 3. `authVerifier = base64url(sha256(key))` (no padding).
 4. `POST sys/SessionService` with `CreateSessionData`:
-   - `mailAddress`, `authVerifier`, `clientIdentifier: "tusalias/0.1.0 web"`.
+   - `mailAddress`, `authVerifier`, `clientIdentifier: "tusalias/0.1.1 web"`.
    - `accessKey`: 32 random bytes. Sending this makes the session persistent (the equivalent of
      "stay logged in"); without it, Tuta creates a temporary session that expires quickly.
    - Response `CreateSessionReturn { accessToken, challenges, user }`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] — 2026-12-14
+
+- Add signed Firefox release packages for self-distribution through AMO.
+- Declare Firefox data collection permissions and require Firefox 140+.
+- Add release signing automation and Firefox source-build documentation.
+
 ## [0.1.0] — 2026-12-14
 
 Initial release.

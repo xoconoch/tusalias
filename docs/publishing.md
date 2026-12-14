@@ -89,5 +89,5 @@ uploaded, so bump `package.json` before signing a changed build.
 ## Versioning
 
 `package.json` is the source of truth for the extension version. WXT copies it into the generated
-manifest. The protocol client identifies itself as `tusalias/0.1.0 web`; bump that string in
+manifest. The protocol client identifies itself as `tusalias/0.1.1 web`; bump that string in
 `src/core/tuta/consts.ts` when the protocol identity should change.
